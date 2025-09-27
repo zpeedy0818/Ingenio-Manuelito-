@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Sistema de Gestión de Producción</title>  
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Michroma&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">  
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> 
+</head>
+<body>
+
+    <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.1/dist/dotlottie-wc.js" type="module"></script>
+
+     
+    <dotlottie-wc
+      src="https://lottie.host/98069837-2d9a-424f-882c-a0a9ab714ca1/pcm6yeh0dP.json" 
+      style="width: 100%; height: 100%; position: fixed; top: 0; left: 0; z-index: -1; object-fit: cover; object-position: center center; margin: 0; padding: 0;" 
+      autoplay
+      loop
+    ></dotlottie-wc>
+
+    <div class="container mt-5">  
+        <h1 class="text-center mb-5 textp">Sistema de Gestión de Producción y Costos</h1>  
+
+        
+        <div class="card custom-card p-4 mb-5">  
+            <div class="card-header bg-light text-center"> <!-- Encabezado de la tarjeta -->
+                <h3 class="header-text">Registrar Producción</h3> <!-- Título con fuente Bungee -->
+            </div>
+            <div class="card-body"> <!-- Cuerpo de la tarjeta -->
+                <form id="productionForm"> <!-- Formulario con ID para JS -->
+                    <div class="mb-4 option"> <!-- Grupo de campo con margen inferior -->
+                        <label class="form-label header-text">Turno</label> <!-- Etiqueta con fuente Bungee -->
+                        <select class="form-select" id="turno" required> <!-- Selector con ID para JS -->
+                            <option value="mañana">Mañana</option>
+                            <option value="tarde">Tarde</option>
+                        </select>
+                    </div>
+                    <div class="mb-4 option">
+                        <label class="form-label header-text">Planta</label>
+                        <select class="form-select" id="planta" required>
+                            <option value="palmira">Palmira</option>
+                            <option value="buga">Buga</option>
+                        </select>
+                    </div>
+                    <div class="mb-4 option">
+                        <label class="form-label header-text">Tipo de Azúcar</label>
+                        <select class="form-select" id="tipoAzucar" required>
+                            <option value="blanca">Azúcar Blanca</option>
+                            <option value="cruda">Azúcar Cruda</option>
+                            <option value="organica">Azúcar Orgánica</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label header-text">Cantidad de Caña (toneladas)</label>
+                        <input type="number" class="form-control" id="cantidad" min="0" required>
+                    </div>
+                    <button type="submit" class="btn btn-outline-primary w-100 btn-custom ">Registrar</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Botones de acción (solo Generar Reporte) -->
+        <div class="mb-5 d-flex justify-content-center"> <!-- Contenedor de botones centrado -->
+            <button class="btn btn-outline-success me-3 btn-custom " id="generateReport">Generar Reporte</button>
+        </div>
+
+        <!-- Área para mostrar resultados -->
+        <div class="card custom-card p-4"> <!-- Tarjeta para resultados -->
+            <div class="card-header bg-light text-center">
+                <h3 class="header-text">Resultados</h3>
+            </div>
+            <div class="card-body">
+                <div id="report" class="text-success fw-light"></div> <!-- Contenedor para tablas acumulativas -->
+            </div>
+        </div>
+    </div>
+    <footer class="text-center py-4" style="background: rgba(255,255,255,0.7); position: relative; margin-top: 40px; font-family: 'Michroma', sans-serif;">
+    </footer>
+        
+
+
+    <!-- Script para redimensionamiento -->
+    <script>
+        window.addEventListener('resize', function() { // Evento para redimensionar ventana
+            const lottie = document.querySelector('dotlottie-wc');
+            if (lottie) {
+                lottie.style.width = '-120%'; // Ajusta ancho a 100%
+                lottie.style.height = '121%'; // Ajusta alto a 100%
+            }
+        });
+        window.dispatchEvent(new Event('resize')); // Ejecuta el ajuste inicial
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> <!-- Bootstrap JS -->
+    <script src="script.js"></script> <!-- Tu lógica de JS -->
+</body>
+</html>
